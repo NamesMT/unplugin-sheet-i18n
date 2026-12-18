@@ -3,10 +3,10 @@ import type { Options } from './types'
 import { Buffer } from 'node:buffer'
 import * as fs from 'node:fs'
 import { utils, readFile as xlsxReadFile } from '@e965/xlsx'
-import { objectGet, objectSet } from '@namesmt/utils'
 import { defu } from 'defu'
 import Papa from 'papaparse'
 import path from 'pathe'
+import { readField, writeField } from './fields'
 import { logger } from './logger'
 
 export function outputFileSync(
@@ -135,26 +135,17 @@ export function scanFiles(dir: string) {
 export function transformToI18n(array: Record<any, any>[], keyCol: string, valueCol: string, keyStyle: Options['keyStyle'], options: { replacePunctuationSpace?: boolean } = {}) {
   const obj = {} as Record<any, any>
   array.forEach((item) => {
-    const k = objectGet(item, keyCol)
-    const value = objectGet(item, valueCol)
+    const k = readField(item, keyCol)
+    const value = readField(item, valueCol)
 
     // Skip cells with empty value for a proper fallback
     if (isEmptyCell(value))
       return
 
     const v = options.replacePunctuationSpace ? replacePunctuationSpace(value) : value
-    if (keyStyle === 'nested') {
-      try {
-        objectSet(obj, k, v)
-      }
-      catch (error) {
-        if (error instanceof TypeError && error.message.match(/^Cannot create property '.+ on string/))
-          return logger.error(`[sheetI18n] nested key exist: '${k}', consider using flat keyStyle.`)
-
-        throw error
-      }
-    }
-    else { obj[k] = v }
+    const keys = keyStyle === 'nested' ? String(k).split('.') : [String(k)]
+    if (!writeField(obj, keys, v))
+      logger.error(`[sheetI18n] nested key conflict: '${k}', consider using flat keyStyle.`)
   })
 
   return obj

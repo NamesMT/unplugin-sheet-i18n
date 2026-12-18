@@ -33,39 +33,74 @@
   "sideEffects": false,
   "exports": {
     ".": {
-      "types": "./dist/unplugin/index.d.mts",
-      "import": "./dist/unplugin/index.mjs",
-      "require": "./dist/unplugin/index.cjs"
+      "import": {
+        "types": "./dist/unplugin/index.d.mts",
+        "default": "./dist/unplugin/index.mjs"
+      },
+      "require": {
+        "types": "./dist/unplugin/index.d.cts",
+        "default": "./dist/unplugin/index.cjs"
+      }
     },
     "./vite": {
-      "types": "./dist/unplugin/vite.d.mts",
-      "import": "./dist/unplugin/vite.mjs",
-      "require": "./dist/unplugin/vite.cjs"
+      "import": {
+        "types": "./dist/unplugin/vite.d.mts",
+        "default": "./dist/unplugin/vite.mjs"
+      },
+      "require": {
+        "types": "./dist/unplugin/vite.d.cts",
+        "default": "./dist/unplugin/vite.cjs"
+      }
     },
     "./webpack": {
-      "types": "./dist/unplugin/webpack.d.mts",
-      "import": "./dist/unplugin/webpack.mjs",
-      "require": "./dist/unplugin/webpack.cjs"
+      "import": {
+        "types": "./dist/unplugin/webpack.d.mts",
+        "default": "./dist/unplugin/webpack.mjs"
+      },
+      "require": {
+        "types": "./dist/unplugin/webpack.d.cts",
+        "default": "./dist/unplugin/webpack.cjs"
+      }
     },
     "./rollup": {
-      "types": "./dist/unplugin/rollup.d.mts",
-      "import": "./dist/unplugin/rollup.mjs",
-      "require": "./dist/unplugin/rollup.cjs"
+      "import": {
+        "types": "./dist/unplugin/rollup.d.mts",
+        "default": "./dist/unplugin/rollup.mjs"
+      },
+      "require": {
+        "types": "./dist/unplugin/rollup.d.cts",
+        "default": "./dist/unplugin/rollup.cjs"
+      }
     },
     "./esbuild": {
-      "types": "./dist/unplugin/esbuild.d.mts",
-      "import": "./dist/unplugin/esbuild.mjs",
-      "require": "./dist/unplugin/esbuild.cjs"
+      "import": {
+        "types": "./dist/unplugin/esbuild.d.mts",
+        "default": "./dist/unplugin/esbuild.mjs"
+      },
+      "require": {
+        "types": "./dist/unplugin/esbuild.d.cts",
+        "default": "./dist/unplugin/esbuild.cjs"
+      }
     },
     "./nuxt": {
-      "types": "./dist/unplugin/nuxt.d.mts",
-      "import": "./dist/unplugin/nuxt.mjs",
-      "require": "./dist/unplugin/nuxt.cjs"
+      "import": {
+        "types": "./dist/unplugin/nuxt.d.mts",
+        "default": "./dist/unplugin/nuxt.mjs"
+      },
+      "require": {
+        "types": "./dist/unplugin/nuxt.d.cts",
+        "default": "./dist/unplugin/nuxt.cjs"
+      }
     },
     "./types": {
-      "types": "./dist/types.d.mts",
-      "import": "./dist/types.mjs",
-      "require": "./dist/types.cjs"
+      "import": {
+        "types": "./dist/types.d.mts",
+        "default": "./dist/types.mjs"
+      },
+      "require": {
+        "types": "./dist/types.d.cts",
+        "default": "./dist/types.cjs"
+      }
     },
     "./*": "./*"
   },
@@ -88,11 +123,11 @@
     "lint": "eslint .",
     "test": "vitest",
     "test:types": "tsc --noEmit --skipLibCheck",
-    "check": "pnpm lint && pnpm test:types && vitest run --coverage",
+    "check": "pnpm lint && pnpm test:types && vitest run --coverage && pnpm run build && node scripts/check-exports.mjs",
     "build": "unbuild",
     "release": "pnpm dlx changelogen@latest --release --push --publish",
-    "prepare": "simple-git-hooks",
-    "prepublishOnly": "pnpm run build"
+    "prepare": "simple-git-hooks 1>&2",
+    "prepack": "pnpm run build 1>&2"
   },
   "peerDependencies": {
     "@nuxt/kit": "^3",
@@ -108,7 +143,6 @@
   },
   "dependencies": {
     "@e965/xlsx": "^0.20.3",
-    "@namesmt/utils": "^0.5.9",
     "consola": "^3.4.0",
     "defu": "^6.1.7",
     "papaparse": "^5.5.2",

@@ -17,9 +17,6 @@ importers:
       '@e965/xlsx':
         specifier: ^0.20.3
         version: 0.20.3
-      '@namesmt/utils':
-        specifier: ^0.5.9
-        version: 0.5.21
       consola:
         specifier: ^3.4.0
         version: 3.4.2
@@ -153,9 +150,6 @@ packages:
 
   '@antfu/install-pkg@1.1.0':
     resolution: {integrity: sha512-MGQsmw10ZyI+EJo45CdSER4zEb+p31LpDAFp2Z3gkSd1yqVZGi0Ebx++YTEMonJy4oChEMLsxZ64j8FH6sSqtQ==}
-
-  '@antfu/utils@9.3.0':
-    resolution: {integrity: sha512-9hFT4RauhcUzqOE4f1+frMKLZrgNog5b06I7VmZQV1BkvwvqrbC8EBZf3L1eEL2AKb6rNKjER0sEvJiSP1FXEA==}
 
   '@babel/code-frame@8.1.8':
     resolution: {integrity: sha512-hGrKOLATDcAKhbZEZOvVCXmdPaDKNoD415hYBRtZ8uzfDmibQ9kYYOnemmQ/jQMrcocBrZc2cXuSyEjQB3+6nw==}
@@ -627,10 +621,6 @@ packages:
 
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
-
-  '@namesmt/utils@0.5.21':
-    resolution: {integrity: sha512-NGter5A6SAQVsRzbt13Dmfoy+eXgDeYwbfZ9WHOTcMReqaLJ8K05GCkwlg2QKTgvga/zd5dK/qKelPHavBz/pg==}
-    engines: {node: '>=22.0.0'}
 
   '@nolyfill/is-core-module@1.0.39':
     resolution: {integrity: sha512-nn5ozdjYQpUCZlWGuxcJY/KpxkWQs4DcbMCmKojjyrYDEAGy4Ce19NN4v5MduafTwJlbKc99UA8YhSVqq9yPZA==}
@@ -3039,8 +3029,6 @@ snapshots:
       package-manager-detector: 1.10.0
       tinyexec: 1.5.1
 
-  '@antfu/utils@9.3.0': {}
-
   '@babel/code-frame@8.1.8':
     dependencies:
       '@babel/helper-validator-identifier': 8.1.8
@@ -3373,11 +3361,6 @@ snapshots:
     dependencies:
       '@jridgewell/resolve-uri': 3.1.3
       '@jridgewell/sourcemap-codec': 1.6.0
-
-  '@namesmt/utils@0.5.21':
-    dependencies:
-      '@antfu/utils': 9.3.0
-      dequal: 2.0.3
 
   '@nolyfill/is-core-module@1.0.39': {}
 

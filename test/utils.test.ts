@@ -22,3 +22,17 @@ it('skips absent translations before replacing punctuation spaces', () => {
   const rows = [{ key: 'a' }, { key: 'b', fr: 'Oui !' }]
   expect(transformToI18n(rows, 'key', 'fr', 'flat', { replacePunctuationSpace: true })).toEqual({ b: 'Oui\u00A0!' })
 })
+
+it('keeps prototype names as ordinary keys in flat and nested output', () => {
+  const flat = transformToI18n([{ key: '__proto__', en: 'value' }], 'key', 'en', 'flat')
+  expect(JSON.stringify(flat)).toBe('{"__proto__":"value"}')
+  const nested = transformToI18n([{ key: 'constructor.label', en: 'title' }], 'key', 'en', 'nested')
+  expect(nested).toEqual({ constructor: { label: 'title' } })
+  expect(Object.getPrototypeOf(nested)).toBe(Object.prototype)
+})
+
+it('reads only own fields, including dotted column names', () => {
+  const rows = [{ key: 'hello', data: { en: 'hi' } }]
+  expect(transformToI18n(rows, 'key', 'data.en', 'nested')).toEqual({ hello: 'hi' })
+  expect(transformToI18n(rows, 'key', 'toString', 'nested')).toEqual({})
+})

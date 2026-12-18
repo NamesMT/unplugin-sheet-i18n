@@ -2,12 +2,12 @@ import type { ParsedPath } from 'node:path'
 import type { Options } from './types'
 import * as fs from 'node:fs'
 import { set_fs } from '@e965/xlsx'
-import { objectSet } from '@namesmt/utils'
 import defu from 'defu'
 import Papa from 'papaparse'
 import path from 'pathe'
 import { process } from 'std-env'
 import { createFilter } from 'vite'
+import { readField, writeField } from './fields'
 import { logger } from './logger'
 import { isEmptyCell, outputFileSync, outputWriteMerge, readCsvFile, readXlsxFile, replacePunctuationSpace, scanFiles, transformToI18n } from './utils'
 
@@ -189,8 +189,8 @@ export function createContext(options: Options = {}, root = process.cwd!()) {
 
       const selectorKeys = selectors.map((v: [string, string]) => v[0])
 
-      if (!jsons[id]?.[rawSelectors]) {
-        objectSet(jsons, [id, rawSelectors], {
+      if (!readField(jsons, [id, rawSelectors])) {
+        writeField(jsons, [id, rawSelectors], {
           __selectorKeys: selectorKeys,
         })
       }
@@ -198,7 +198,7 @@ export function createContext(options: Options = {}, root = process.cwd!()) {
       const obj = jsons[id][rawSelectors]
 
       selectors.forEach(([k, v]: string[]) => {
-        objectSet(obj, k, v)
+        writeField(obj, k, v)
       })
 
       locales.forEach((locale) => {
@@ -207,7 +207,7 @@ export function createContext(options: Options = {}, root = process.cwd!()) {
         if (!value)
           return
 
-        objectSet(obj, [...path.split('.'), 'i18n', locale, key], resolvedOptions.replacePunctuationSpace ? replacePunctuationSpace(value) : value)
+        writeField(obj, [...path.split('.'), 'i18n', locale, key], resolvedOptions.replacePunctuationSpace ? replacePunctuationSpace(value) : value)
       })
     })
 
@@ -259,7 +259,7 @@ export function createContext(options: Options = {}, root = process.cwd!()) {
         if (!value)
           return
 
-        objectSet(files, [`${filepath}_${locale}.${extension}`], resolvedOptions.replacePunctuationSpace ? replacePunctuationSpace(value) : value)
+        writeField(files, [`${filepath}_${locale}.${extension}`], resolvedOptions.replacePunctuationSpace ? replacePunctuationSpace(value) : value)
       })
     })
 
