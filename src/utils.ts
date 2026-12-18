@@ -36,7 +36,10 @@ export function outputFileSync(
     }
     // simple concat for other files
     else if (options.mergeContent === true) {
-      data = Buffer.concat([fs.readFileSync(filepath), new Uint8Array(Buffer.from('Hello Node.js'))])
+      const bytes = typeof data === 'string'
+        ? Buffer.from(data, typeof options === 'string' ? options : options.encoding ?? 'utf8')
+        : new Uint8Array(data.buffer, data.byteOffset, data.byteLength)
+      data = Buffer.concat([fs.readFileSync(filepath), bytes])
     }
   }
 
@@ -133,12 +136,13 @@ export function transformToI18n(array: Record<any, any>[], keyCol: string, value
   const obj = {} as Record<any, any>
   array.forEach((item) => {
     const k = objectGet(item, keyCol)
-    const v = options.replacePunctuationSpace ? replacePunctuationSpace(objectGet(item, valueCol)) : objectGet(item, valueCol)
+    const value = objectGet(item, valueCol)
 
     // Skip cells with empty value for a proper fallback
-    if (isEmptyCell(v))
+    if (isEmptyCell(value))
       return
 
+    const v = options.replacePunctuationSpace ? replacePunctuationSpace(value) : value
     if (keyStyle === 'nested') {
       try {
         objectSet(obj, k, v)
