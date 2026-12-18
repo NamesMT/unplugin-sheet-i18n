@@ -155,7 +155,7 @@ export function createContext(options: Options = {}, root = process.cwd!()) {
   }
 
   async function scanConvert() {
-    const files = scanFiles(root).filter(filter)
+    const files = scanFiles(root, filter)
     for (const file of files)
       await convert(file)
   }

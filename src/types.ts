@@ -1,5 +1,4 @@
-import type { ParseConfig } from 'papaparse'
-import type { FilterPattern } from 'vite'
+type FilterPattern = readonly (string | RegExp)[] | string | RegExp | null
 
 export interface Options {
   /**
@@ -67,7 +66,7 @@ export interface Options {
    * 
    * @default undefined // auto-detect
    */
-  delimiter?: ParseConfig['delimiter']
+  delimiter?: string | ((input: string) => string)
 
   /**
    * A string that indicates a comment (for example, "#" or "//").

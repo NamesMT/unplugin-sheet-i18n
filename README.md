@@ -177,10 +177,12 @@ createContext({
 
 [See Options](./src/types.ts)
 
+The initial scan skips `node_modules` and `.git` directories. Webpack users need Webpack 5 installed alongside this plugin.
+
 ## Roadmap
 
 - [ ] Add example repos
-- [ ] Add tests
+- [x] Add tests
 
 ## License
 

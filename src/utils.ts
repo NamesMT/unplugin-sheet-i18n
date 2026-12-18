@@ -104,30 +104,33 @@ export function readXlsxFile(file: string) {
   return toCsv
 }
 
-// CREDIT: took from somewhere in vHeemstra/vite-plugin-imagemin
-export function scanFiles(dir: string) {
-  let files: string[] = []
-  try {
-    const stats = fs.lstatSync(dir)
-    if (stats.isDirectory()) {
-      fs.readdirSync(dir).forEach((file) => {
-        files = files.concat(
-          scanFiles(path.join(dir, path.sep, file)),
-        )
-      })
+// Collect inputs before conversion so generated files never join the same scan.
+export function scanFiles(dir: string, include: (file: string) => boolean) {
+  const files: string[] = []
+
+  function visit(directory: string) {
+    let entries: fs.Dirent[]
+    try {
+      entries = fs.readdirSync(directory, { withFileTypes: true })
     }
-    else {
-      // [DISABLED] Cache lookup
-      // if (stats.mtimeMs > (mtimeCache.get(dir) || 0)) {
-      //   mtimeCache.set(dir, stats.mtimeMs)
-      files.push(dir)
-      // }
+    catch (error) {
+      logger.error(`Error: ${(error as Error).message}`)
+      return
+    }
+
+    for (const entry of entries) {
+      const file = path.join(directory, entry.name)
+      if (entry.isDirectory()) {
+        if (entry.name !== 'node_modules' && entry.name !== '.git')
+          visit(file)
+      }
+      else if ((entry.isFile() || entry.isSymbolicLink()) && include(file)) {
+        files.push(file)
+      }
     }
   }
-  catch (error) {
-    // ENOENT SystemError (trown by lstatSync() if non-existent path)
-    logger.error(`Error: ${(error as Error)?.message}`)
-  }
+
+  visit(dir)
   return files
 }
 
