@@ -2,7 +2,7 @@
   "name": "unplugin-sheet-i18n",
   "type": "module",
   "version": "0.4.16",
-  "packageManager": "pnpm@10.6.3",
+  "packageManager": "pnpm@10.34.10",
   "description": "internalization with csv, tsv, dsv, excel sheets, convert sheet to i18n-compatible json",
   "author": "NamesMT <dangquoctrung123@gmail.com>",
   "license": "MIT",
@@ -130,9 +130,9 @@
     "prepack": "pnpm run build 1>&2"
   },
   "peerDependencies": {
-    "@nuxt/kit": "^3",
-    "@nuxt/schema": "^3",
-    "webpack": "^5"
+    "@nuxt/kit": "^3.21.11",
+    "@nuxt/schema": "^3.21.11",
+    "webpack": "^5.114.2"
   },
   "peerDependenciesMeta": {
     "@nuxt/kit": {
@@ -147,33 +147,33 @@
   },
   "dependencies": {
     "@e965/xlsx": "^0.20.3",
-    "consola": "^3.4.0",
+    "consola": "^3.4.2",
     "defu": "^6.1.7",
-    "papaparse": "^5.5.2",
+    "papaparse": "^5.7.2",
     "pathe": "^2.0.3",
-    "std-env": "^3.8.1",
-    "unplugin": "^2.2.0",
+    "std-env": "^3.10.0",
+    "unplugin": "^2.3.11",
     "vite": "^6.4.6"
   },
   "devDependencies": {
-    "@antfu/eslint-config": "^4.10.1",
-    "@nuxt/kit": "^3.16.0",
-    "@nuxt/schema": "^3.16.0",
-    "@types/node": "^22.13.10",
-    "@types/papaparse": "^5.3.15",
+    "@antfu/eslint-config": "^4.19.0",
+    "@nuxt/kit": "^3.21.11",
+    "@nuxt/schema": "^3.21.11",
+    "@types/node": "^22.20.8",
+    "@types/papaparse": "^5.5.3",
     "@vitest/coverage-v8": "^4.1.12",
-    "eslint": "^9.22.0",
-    "lint-staged": "^15.5.0",
-    "simple-git-hooks": "^2.11.1",
-    "tsx": "^4.19.3",
-    "typescript": "^5.8.2",
-    "unbuild": "^3.5.0",
+    "eslint": "^9.39.5",
+    "lint-staged": "^15.5.2",
+    "simple-git-hooks": "^2.14.0",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "unbuild": "^3.6.1",
     "vitest": "^4.1.12",
-    "webpack": "^5.114.0"
+    "webpack": "^5.114.2"
   },
   "pnpm": {
     "overrides": {
-      "@vitest/eslint-plugin": "1.5.0",
+      "@vitest/eslint-plugin": "1.6.28",
       "cross-spawn@7": "^7.1.2",
       "is-core-module": "npm:@nolyfill/is-core-module@^1.0.39",
       "vite": "^6.4.6"
